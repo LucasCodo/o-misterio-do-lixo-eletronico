@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Caderno escolar espiral de papel">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1D3562"/>
+      <stop offset="100%" stop-color="#122240"/>
+    </radialGradient>
+    <linearGradient id="cover" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15803D"/>
+      <stop offset="100%" stop-color="#166534"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#050B16" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g filter="url(#shadow)" transform="rotate(-6 256 256)">
+    <!-- Contracapa e bloco de folhas -->
+    <rect x="136" y="76" width="256" height="360" rx="14" fill="#CBD5E1"/>
+    <rect x="132" y="72" width="252" height="356" rx="14" fill="#F8FAFC"/>
+    <!-- Folha pautada aparecendo à direita -->
+    <g stroke="#93C5FD" stroke-width="2" opacity="0.75">
+      <line x1="150" y1="120" x2="366" y2="120"/>
+      <line x1="150" y1="146" x2="366" y2="146"/>
+      <line x1="150" y1="172" x2="366" y2="172"/>
+      <line x1="150" y1="198" x2="366" y2="198"/>
+      <line x1="150" y1="224" x2="366" y2="224"/>
+      <line x1="150" y1="250" x2="366" y2="250"/>
+      <line x1="150" y1="276" x2="366" y2="276"/>
+      <line x1="150" y1="302" x2="366" y2="302"/>
+      <line x1="150" y1="328" x2="366" y2="328"/>
+      <line x1="150" y1="354" x2="366" y2="354"/>
+      <line x1="150" y1="380" x2="366" y2="380"/>
+    </g>
+    <!-- Capa frontal parcialmente deslocada mostrando as folhas -->
+    <rect x="128" y="80" width="234" height="354" rx="12" fill="url(#cover)" stroke="#22C55E" stroke-width="3"/>
+    <!-- Etiqueta branca simples sem texto -->
+    <rect x="176" y="146" width="138" height="72" rx="8" fill="#F8FAFC" opacity="0.92"/>
+    <line x1="196" y1="172" x2="294" y2="172" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+    <line x1="196" y1="194" x2="270" y2="194" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+    <!-- Folha símbolo na capa -->
+    <path d="M245 270 C275 272 288 296 282 324 C276 344 256 354 236 348 C232 325 236 292 245 270 Z" fill="#86EFAC" opacity="0.9"/>
+    <!-- Furos e espiral metálico -->
+    <g fill="#1E293B">
+      <circle cx="144" cy="108" r="6"/>
+      <circle cx="144" cy="144" r="6"/>
+      <circle cx="144" cy="180" r="6"/>
+      <circle cx="144" cy="216" r="6"/>
+      <circle cx="144" cy="252" r="6"/>
+      <circle cx="144" cy="288" r="6"/>
+      <circle cx="144" cy="324" r="6"/>
+      <circle cx="144" cy="360" r="6"/>
+      <circle cx="144" cy="396" r="6"/>
+    </g>
+    <g fill="none" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round">
+      <path d="M108 104 C122 94 140 98 144 108"/>
+      <path d="M108 140 C122 130 140 134 144 144"/>
+      <path d="M108 176 C122 166 140 170 144 180"/>
+      <path d="M108 212 C122 202 140 206 144 216"/>
+      <path d="M108 248 C122 238 140 242 144 252"/>
+      <path d="M108 284 C122 274 140 278 144 288"/>
+      <path d="M108 320 C122 310 140 314 144 324"/>
+      <path d="M108 356 C122 346 140 350 144 360"/>
+      <path d="M108 392 C122 382 140 386 144 396"/>
+    </g>
+  </g>
+</svg>

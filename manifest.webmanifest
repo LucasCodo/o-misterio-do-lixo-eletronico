@@ -1,0 +1,31 @@
+{
+  "name": "O mistério do lixo eletrônico",
+  "short_name": "Lixo Eletrônico",
+  "description": "Jogo educativo investigativo sobre lixo eletrônico, sustentabilidade, obsolescência e desinformação científica para o 8º ano.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "pt-BR",
+  "background_color": "#0B162C",
+  "theme_color": "#0B162C",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

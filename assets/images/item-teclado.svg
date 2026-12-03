@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Teclado USB de computador">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1D3562"/>
+      <stop offset="100%" stop-color="#122240"/>
+    </radialGradient>
+    <linearGradient id="kbBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#364156"/>
+      <stop offset="100%" stop-color="#1D2433"/>
+    </linearGradient>
+    <linearGradient id="keyCap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A5568"/>
+      <stop offset="100%" stop-color="#2D3748"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#050B16" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- Cabo USB -->
+  <path d="M256 178 C256 125 215 112 205 88 C196 66 226 52 252 68 C275 82 288 64 294 42" fill="none" stroke="#1E293B" stroke-width="11" stroke-linecap="round"/>
+  <path d="M256 178 C256 125 215 112 205 88 C196 66 226 52 252 68 C275 82 288 64 294 42" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <!-- Plug USB -->
+  <rect x="282" y="22" width="24" height="26" rx="4" fill="#64748B"/>
+  <rect x="286" y="10" width="16" height="14" rx="2" fill="#CBD5E1"/>
+  <!-- Corpo do Teclado -->
+  <g filter="url(#shadow)">
+    <rect x="52" y="176" width="408" height="184" rx="18" fill="url(#kbBody)" stroke="#475569" stroke-width="3"/>
+    <rect x="64" y="188" width="384" height="160" rx="10" fill="#151C28"/>
+  </g>
+  <!-- LEDs indicadores -->
+  <circle cx="404" cy="199" r="3.5" fill="#00D2C6"/>
+  <circle cx="418" cy="199" r="3.5" fill="#22C55E"/>
+  <circle cx="432" cy="199" r="3.5" fill="#475569"/>
+  <!-- Fileira de Função -->
+  <g fill="url(#keyCap)" stroke="#1E293B" stroke-width="1.5">
+    <rect x="74" y="206" width="24" height="18" rx="3"/>
+    <rect x="108" y="206" width="22" height="18" rx="3"/>
+    <rect x="134" y="206" width="22" height="18" rx="3"/>
+    <rect x="160" y="206" width="22" height="18" rx="3"/>
+    <rect x="186" y="206" width="22" height="18" rx="3"/>
+    <rect x="218" y="206" width="22" height="18" rx="3"/>
+    <rect x="244" y="206" width="22" height="18" rx="3"/>
+    <rect x="270" y="206" width="22" height="18" rx="3"/>
+    <rect x="296" y="206" width="22" height="18" rx="3"/>
+    <rect x="328" y="206" width="22" height="18" rx="3"/>
+    <rect x="354" y="206" width="22" height="18" rx="3"/>
+    <rect x="380" y="206" width="22" height="18" rx="3"/>
+    <rect x="406" y="206" width="30" height="18" rx="3"/>
+  </g>
+  <!-- Fileira Numérica -->
+  <g fill="url(#keyCap)" stroke="#1E293B" stroke-width="1.5">
+    <rect x="74" y="232" width="22" height="22" rx="4"/>
+    <rect x="100" y="232" width="22" height="22" rx="4"/>
+    <rect x="126" y="232" width="22" height="22" rx="4"/>
+    <rect x="152" y="232" width="22" height="22" rx="4"/>
+    <rect x="178" y="232" width="22" height="22" rx="4"/>
+    <rect x="204" y="232" width="22" height="22" rx="4"/>
+    <rect x="230" y="232" width="22" height="22" rx="4"/>
+    <rect x="256" y="232" width="22" height="22" rx="4"/>
+    <rect x="282" y="232" width="22" height="22" rx="4"/>
+    <rect x="308" y="232" width="22" height="22" rx="4"/>
+    <rect x="334" y="232" width="22" height="22" rx="4"/>
+    <rect x="360" y="232" width="22" height="22" rx="4"/>
+    <rect x="386" y="232" width="50" height="22" rx="4"/>
+  </g>
+  <!-- Fileira QWERTY -->
+  <g fill="url(#keyCap)" stroke="#1E293B" stroke-width="1.5">
+    <rect x="74" y="259" width="32" height="22" rx="4"/>
+    <rect x="110" y="259" width="22" height="22" rx="4"/>
+    <rect x="136" y="259" width="22" height="22" rx="4"/>
+    <rect x="162" y="259" width="22" height="22" rx="4"/>
+    <rect x="188" y="259" width="22" height="22" rx="4"/>
+    <rect x="214" y="259" width="22" height="22" rx="4"/>
+    <rect x="240" y="259" width="22" height="22" rx="4"/>
+    <rect x="266" y="259" width="22" height="22" rx="4"/>
+    <rect x="292" y="259" width="22" height="22" rx="4"/>
+    <rect x="318" y="259" width="22" height="22" rx="4"/>
+    <rect x="344" y="259" width="22" height="22" rx="4"/>
+    <rect x="370" y="259" width="22" height="22" rx="4"/>
+    <rect x="396" y="259" width="40" height="48" rx="4" fill="#0F766E"/>
+  </g>
+  <!-- Fileira ASDF -->
+  <g fill="url(#keyCap)" stroke="#1E293B" stroke-width="1.5">
+    <rect x="74" y="285" width="38" height="22" rx="4"/>
+    <rect x="116" y="285" width="22" height="22" rx="4"/>
+    <rect x="142" y="285" width="22" height="22" rx="4"/>
+    <rect x="168" y="285" width="22" height="22" rx="4"/>
+    <rect x="194" y="285" width="22" height="22" rx="4"/>
+    <rect x="220" y="285" width="22" height="22" rx="4"/>
+    <rect x="246" y="285" width="22" height="22" rx="4"/>
+    <rect x="272" y="285" width="22" height="22" rx="4"/>
+    <rect x="298" y="285" width="22" height="22" rx="4"/>
+    <rect x="324" y="285" width="22" height="22" rx="4"/>
+    <rect x="350" y="285" width="22" height="22" rx="4"/>
+    <rect x="376" y="285" width="16" height="22" rx="4"/>
+  </g>
+  <!-- Barra de Espaço e Modificadores -->
+  <g fill="url(#keyCap)" stroke="#1E293B" stroke-width="1.5">
+    <rect x="74" y="312" width="34" height="24" rx="4"/>
+    <rect x="112" y="312" width="28" height="24" rx="4"/>
+    <rect x="144" y="312" width="28" height="24" rx="4"/>
+    <rect x="176" y="312" width="144" height="24" rx="4"/>
+    <rect x="324" y="312" width="28" height="24" rx="4"/>
+    <rect x="356" y="312" width="24" height="24" rx="4"/>
+    <rect x="384" y="312" width="24" height="24" rx="4"/>
+    <rect x="412" y="312" width="24" height="24" rx="4"/>
+  </g>
+</svg>

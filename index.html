@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-font-scale="md" data-contrast="normal" data-reduced-motion="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B162C">
+  <meta name="description" content="Jogo educativo investigativo sobre lixo eletrônico, sustentabilidade, obsolescência e desinformação científica para o 8º ano do Ensino Fundamental.">
+  <title>O mistério do lixo eletrônico</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css?v=5">
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- Cabeçalho persistente -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner container">
+      <div class="brand-group">
+        <button type="button" class="brand-btn" id="btn-home" aria-label="Voltar para a tela inicial O mistério do lixo eletrônico">
+          <img src="assets/icons/icon.svg" alt="" class="brand-logo" width="38" height="38">
+          <span class="brand-text">
+            <strong>O mistério do lixo eletrônico</strong>
+          </span>
+        </button>
+        <span id="offline-status-badge" class="status-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="offline-status-text">Offline pronto</span>
+        </span>
+      </div>
+
+      <!-- Barra de progresso global das 4 missões -->
+      <div class="header-progress" aria-label="Progresso da investigação">
+        <div class="progress-meta">
+          <span class="progress-label">Progresso da equipe</span>
+          <strong id="global-progress-text">0 de 4 missões</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Progresso das missões concluídas" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-valuetext="0 de 4 missões concluídas" id="global-progress-bar">
+          <div class="progress-fill" id="global-progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Controles de navegação e DUA -->
+      <nav class="topbar-actions" aria-label="Controles do jogo e acessibilidade">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-tts-toggle" aria-pressed="false" title="Ouvir leitura da tela em voz alta">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="tts-btn-label">Ouvir tela</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-tts-pause" aria-pressed="false" hidden title="Pausar ou retomar a leitura em voz alta">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/></svg>
+          <span id="tts-pause-label">Pausar áudio</span>
+        </button>
+
+        <div class="a11y-dropdown-wrap">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-a11y-menu" aria-expanded="false" aria-controls="a11y-panel">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="currentColor"/><path d="M5 9h14M12 9v6m0 0l-3 6m3-6l3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Acessibilidade</span>
+          </button>
+          <div id="a11y-panel" class="a11y-panel" hidden role="region" aria-label="Configurações de acessibilidade">
+            <div class="a11y-row">
+              <span>Tamanho do texto</span>
+              <div class="a11y-btn-group">
+                <button type="button" class="btn btn-outline btn-xs" id="btn-font-dec" aria-label="Diminuir tamanho da fonte">A-</button>
+                <span id="font-scale-label" aria-live="polite">Padrão</span>
+                <button type="button" class="btn btn-outline btn-xs" id="btn-font-inc" aria-label="Aumentar tamanho da fonte">A+</button>
+              </div>
+            </div>
+            <div class="a11y-row">
+              <span>Alto contraste</span>
+              <button type="button" class="btn btn-outline btn-xs" id="btn-contrast-toggle" aria-pressed="false">Desativado</button>
+            </div>
+            <div class="a11y-row">
+              <span>Reduzir animações</span>
+              <button type="button" class="btn btn-outline btn-xs" id="btn-motion-toggle" aria-pressed="false">Desativado</button>
+            </div>
+            <div class="a11y-row a11y-row-col">
+              <span>Velocidade da voz</span>
+              <div class="a11y-btn-group" role="group" aria-label="Velocidade da leitura em voz alta">
+                <button type="button" class="btn btn-outline btn-xs" data-tts-rate="0.85" aria-pressed="false">Lenta</button>
+                <button type="button" class="btn btn-outline btn-xs" data-tts-rate="1" aria-pressed="true">Normal</button>
+                <button type="button" class="btn btn-outline btn-xs" data-tts-rate="1.15" aria-pressed="false">Rápida</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-nav-how">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Como jogar</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-pause-open" title="Pausar investigação mantendo todo o progresso salvo">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/></svg>
+          <span>Pausar</span>
+        </button>
+
+        <button type="button" class="btn btn-danger-outline btn-sm" id="btn-reset-open">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8m0-5v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Reiniciar</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="main-shell container" tabindex="-1">
+    <!-- Regiões de anúncios para leitores de tela -->
+    <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <div id="sr-alert" class="sr-only" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+    <!-- =====================================================
+         TELA 1 – ABERTURA
+         ===================================================== -->
+    <section id="screen-home" class="screen is-active" aria-labelledby="home-title">
+      <div class="hero-card">
+        <div class="hero-content">
+          <h1 id="home-title" tabindex="-1" class="hero-title">
+            O mistério do lixo eletrônico
+          </h1>
+
+          <p class="hero-slogan">
+            “Uma investigação. Quatro missões. Uma decisão para o futuro.”
+          </p>
+
+          <p class="hero-desc">
+            Reúna sua equipe! Uma caixa misteriosa foi encontrada em uma escola de <strong>Pinheiro (MA)</strong>, cercada por mensagens suspeitas da internet e equipamentos eletrônicos sem destino certo. Analisem as pistas, chequem fontes científicas e tomem decisões sustentáveis.
+          </p>
+
+          <div id="home-resume-banner" class="resume-banner" hidden aria-live="polite">
+            <strong id="home-resume-title">Investigação em andamento</strong>
+            <p id="home-resume-detail"></p>
+          </div>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="btn-start-investigation">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M21 21l-4.35-4.35" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <span id="start-btn-label">INICIAR INVESTIGAÇÃO</span>
+            </button>
+
+            <button type="button" class="btn btn-secondary btn-lg" id="btn-home-central" hidden>
+              <span>Ver Central de Missões</span>
+            </button>
+
+            <button type="button" class="btn btn-secondary btn-lg" id="btn-home-how">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <span>Ver regras de como jogar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img src="assets/images/hero-investigacao.jpg" alt="Estudantes adolescentes em laboratório escolar investigando celulares antigos, cabos e notebooks com lupa e tablet" class="hero-img">
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TELA 2 – COMO JOGAR
+         ===================================================== -->
+    <section id="screen-how" class="screen" aria-labelledby="how-title" hidden>
+      <div class="screen-header">
+        <div>
+          <span class="badge badge-turquesa">Guia Rápido da Equipe</span>
+          <h1 id="how-title" tabindex="-1">Como jogar</h1>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-how-back-home">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Voltar à abertura</span>
+        </button>
+      </div>
+
+      <div class="how-grid">
+        <article class="panel">
+          <h2>5 passos da investigação</h2>
+          <ol class="rules-list">
+            <li><span class="rule-num">1</span><div><strong>Leia o caso.</strong><p>Entenda a situação-problema e o objetivo da missão.</p></div></li>
+            <li><span class="rule-num">2</span><div><strong>Observe as pistas.</strong><p>Analise imagens, datas, autores e fontes antes de decidir.</p></div></li>
+            <li><span class="rule-num">3</span><div><strong>Converse com sua equipe.</strong><p>Discutam os argumentos em conjunto — não há corrida contra o relógio.</p></div></li>
+            <li><span class="rule-num">4</span><div><strong>Resolva o desafio.</strong><p>Classifiquem cartas, selecionem alternativas e justifiquem.</p></div></li>
+            <li><span class="rule-num">5</span><div><strong>Confira sua resposta e avance.</strong><p>Se precisar revisar, use uma pista e tente novamente quantas vezes precisar.</p></div></li>
+          </ol>
+        </article>
+
+        <!-- Demonstração visual interativa obrigatória -->
+        <article class="panel demo-panel" aria-labelledby="demo-title">
+          <h2 id="demo-title">Demonstração interativa (teste antes de começar)</h2>
+          <p class="muted">Experimente aqui os 3 tipos de controles que vocês usarão nas missões:</p>
+
+          <!-- Demo 1: Organizar carta por seleção -->
+          <div class="demo-box">
+            <h3>1. Organizar carta por toque ou clique (sem precisar arrastar)</h3>
+            <p class="small-note">Clique na carta de exemplo e depois clique na caixa correspondente:</p>
+            <div class="demo-sort-area">
+              <button type="button" class="item-chip" id="demo-card-btn" aria-pressed="false">
+                <span>Mouse USB com defeito</span>
+              </button>
+              <span class="demo-arrow" aria-hidden="true">→</span>
+              <button type="button" class="cat-chip" id="demo-cat-btn">
+                <span>Eletroeletrônicos e acessórios</span>
+              </button>
+            </div>
+            <p id="demo-sort-status" class="demo-feedback" aria-live="polite"></p>
+          </div>
+
+          <!-- Demo 2: Selecionar resposta -->
+          <div class="demo-box">
+            <h3 id="demo-choice-heading">2. Selecionar uma resposta</h3>
+            <div class="demo-options" role="radiogroup" aria-labelledby="demo-choice-heading">
+              <button type="button" role="radio" aria-checked="false" class="option-pill demo-opt" data-demo-choice="errado">Descartar no lixo comum</button>
+              <button type="button" role="radio" aria-checked="false" class="option-pill demo-opt" data-demo-choice="certo">Enviar para logística reversa</button>
+            </div>
+            <p id="demo-choice-status" class="demo-feedback" aria-live="polite"></p>
+          </div>
+
+          <p class="small-note" style="margin-top:0.85rem; margin-bottom:0;">
+            <strong>Atalho pelo teclado:</strong> use <kbd>Tab</kbd> para avançar entre botões, <kbd>Setas</kbd> para alternar entre cartas ou opções, <kbd>Enter</kbd>/<kbd>Espaço</kbd> para selecionar e <kbd>Esc</kbd> para fechar janelas.
+          </p>
+
+          <!-- Demo 3: Consultar pista -->
+          <div class="demo-box">
+            <h3>3. Consultar uma pista quando tiver dúvida</h3>
+            <button type="button" class="btn btn-hint btn-sm" id="demo-hint-btn" aria-expanded="false">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0012 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>Solicitar pista de exemplo</span>
+            </button>
+            <div id="demo-hint-box" class="hint-callout" hidden>
+              <strong>Pista de exemplo:</strong> Consultar pistas nunca tira pontos nem elimina a equipe. Usem sempre que quiserem confirmar um raciocínio!
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="screen-footer-actions">
+        <button type="button" class="btn btn-primary btn-lg" id="btn-how-to-missions">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Ir para a Central de Missões</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TELA 3 – CENTRAL DE MISSÕES
+         ===================================================== -->
+    <section id="screen-missions" class="screen" aria-labelledby="missions-title" hidden>
+      <div class="screen-header">
+        <div>
+          <span class="badge badge-roxo">Mapa da Investigação</span>
+          <h1 id="missions-title" tabindex="-1">Central de missões</h1>
+          <p class="lead-text">Concluam cada missão em sequência para desbloquear a próxima etapa do dossiê de Pinheiro (MA).</p>
+        </div>
+        <div class="header-cta-group">
+          <button type="button" class="btn btn-secondary" id="btn-missions-how">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Regras</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Painel de progresso visual das etapas -->
+      <div class="panel journey-bar" aria-label="Sequência de etapas da investigação">
+        <div class="journey-step" id="journey-step-1"><span class="j-dot">1</span><span>Descarte</span></div>
+        <div class="journey-line" aria-hidden="true"></div>
+        <div class="journey-step" id="journey-step-2"><span class="j-dot">2</span><span>Desinformação</span></div>
+        <div class="journey-line" aria-hidden="true"></div>
+        <div class="journey-step" id="journey-step-3"><span class="j-dot">3</span><span>Decisão</span></div>
+        <div class="journey-line" aria-hidden="true"></div>
+        <div class="journey-step" id="journey-step-4"><span class="j-dot">4</span><span>Campanha</span></div>
+      </div>
+
+      <!-- Cartões ilustrados das 4 missões -->
+      <div id="missions-cards-grid" class="missions-grid" role="list">
+        <!-- Renderizado dinamicamente por js/app.js -->
+      </div>
+
+      <div id="missions-finish-banner" class="panel finish-banner" hidden>
+        <div>
+          <h2>Todas as 4 missões foram concluídas!</h2>
+          <p>Vocês já podem abrir a tela final de Conclusão e exportar ou apresentar o Cartão Educativo da equipe.</p>
+        </div>
+        <button type="button" class="btn btn-success btn-lg" id="btn-go-conclusion">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14M22 4L12 14.01l-3-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Ver Tela de Conclusão</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TELA 4 – AMBIENTE DE CADA MISSÃO
+         ===================================================== -->
+    <section id="screen-mission" class="screen" aria-labelledby="mission-env-title" hidden>
+      <div class="mission-topbar">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-back-to-central">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Voltar à Central de Missões</span>
+        </button>
+        <div class="mission-step-pills" id="mission-step-pills" aria-label="Etapas desta missão"></div>
+      </div>
+
+      <!-- Estrutura uniforme para todas as missões -->
+      <article class="mission-shell">
+        <header class="mission-header panel">
+          <div class="mission-header-top">
+            <div>
+              <span class="badge badge-roxo" id="mission-badge-num">Missão</span>
+              <h1 id="mission-env-title" tabindex="-1">Título da missão</h1>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-listen-mission">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>Ouvir missão</span>
+            </button>
+          </div>
+          <div class="objective-box">
+            <strong>Objetivo da missão:</strong>
+            <span id="mission-env-objective"></span>
+          </div>
+          <div class="context-box">
+            <strong>Contextualização:</strong>
+            <p id="mission-env-context"></p>
+          </div>
+        </header>
+
+        <!-- Área dinâmica da etapa atual (evidências, interação, pistas, confirmar, feedback, continuar) -->
+        <div id="mission-stage-container" class="mission-stage-container"></div>
+      </article>
+    </section>
+
+    <!-- =====================================================
+         TELA 5 – CONCLUSÃO
+         ===================================================== -->
+    <section id="screen-conclusion" class="screen" aria-labelledby="conclusion-title" hidden>
+      <div class="panel conclusion-hero">
+        <span class="badge badge-verde">Investigação Completa</span>
+        <h1 id="conclusion-title" tabindex="-1">Investigação Concluída!</h1>
+        <p class="lead-text" id="conclusion-subtitle"></p>
+
+        <div class="completed-missions-strip" id="conclusion-missions-list">
+          <!-- 4 selos das missões concluídas -->
+        </div>
+      </div>
+
+      <div class="conclusion-grid">
+        <article class="panel">
+          <h2>Principais conhecimentos trabalhados</h2>
+          <ul class="knowledge-list" id="conclusion-knowledge-list"></ul>
+
+          <div class="final-message-box">
+            <h3>Responsabilidade Ambiental e Digital</h3>
+            <p id="conclusion-final-message"></p>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2>Cartão Educativo da Equipe (Missão 4)</h2>
+          <p class="small-note">Pronto para apresentar à turma, salvar como imagem offline ou imprimir.</p>
+          <div id="conclusion-card-preview" class="edu-card-preview-wrap"></div>
+          <div class="card-export-actions">
+            <button type="button" class="btn btn-primary" id="btn-conclusion-download-png">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Baixar Cartão (PNG)</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-conclusion-print">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6" y="14" width="12" height="8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <span>Imprimir / Salvar PDF</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="screen-footer-actions conclusion-actions">
+        <button type="button" class="btn btn-secondary btn-lg" id="btn-conclusion-central">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Rever Central de Missões</span>
+        </button>
+        <button type="button" class="btn btn-danger btn-lg" id="btn-conclusion-reset">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8m0-5v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Reiniciar partida e limpar dados temporários</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Pausa e Retomada sem perda de progresso -->
+  <div id="pause-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pause-modal-title" aria-describedby="pause-modal-desc">
+    <div class="modal-card modal-card-pause">
+      <span class="badge badge-turquesa">Investigação Pausada</span>
+      <h2 id="pause-modal-title">Pausa segura – progresso salvo</h2>
+      <p id="pause-modal-desc">
+        Todo o progresso da equipe (cartas, respostas e textos digitados) permanece salvo automaticamente neste dispositivo. Vocês podem fazer uma pausa ou retomar de onde pararam a qualquer momento.
+      </p>
+      <div class="pause-summary-box">
+        <div><strong>Onde vocês pararam:</strong> <span id="pause-location-text">Tela Inicial</span></div>
+        <div><strong>Missões concluídas:</strong> <span id="pause-progress-text">0 de 4 missões</span></div>
+        <div><strong>Horário da pausa:</strong> <span id="pause-time-text">Agora</span></div>
+      </div>
+      <div class="modal-actions modal-actions-stack">
+        <button type="button" class="btn btn-primary" id="btn-pause-resume">Retomar investigação</button>
+        <button type="button" class="btn btn-secondary" id="btn-pause-central">Ir para a Central de Missões</button>
+        <button type="button" class="btn btn-ghost" id="btn-pause-home">Ir para a Tela Inicial</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de confirmação para reiniciar e limpar dados temporários -->
+  <div id="reset-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" aria-describedby="reset-modal-desc">
+    <div class="modal-card">
+      <h2 id="reset-modal-title">Reiniciar partida e limpar dados?</h2>
+      <p id="reset-modal-desc">Isso apagará todo o progresso salvo temporariamente neste dispositivo (respostas das missões e o cartão educativo criado), preparando o jogo para uma nova equipe.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btn-reset-cancel">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="btn-reset-confirm">Sim, reiniciar e limpar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts clássicos em ordem para funcionar tanto via HTTP(S) quanto via file:// offline -->
+  <script src="js/data/dossie.js?v=5" defer></script>
+  <script src="js/state.js?v=5" defer></script>
+  <script src="js/accessibility.js?v=5" defer></script>
+  <script src="js/card-exporter.js?v=5" defer></script>
+  <script src="js/missions.js?v=5" defer></script>
+  <script src="js/app.js?v=5" defer></script>
+</body>
+</html>
